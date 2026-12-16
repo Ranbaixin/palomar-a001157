@@ -1,0 +1,57 @@
+version: "v0.4"
+project:
+  name: "Changing prime exponents in a quadratic case of Sun's conjecture"
+  description: "For two positive integers with equal fractional parts of the sum of squared divisors divided by the square of the input, compare the exponents from m to n. Suppose 3 increases, 5 increases from exponent one to a larger exponent of odd length, and at every other changing prime the shorter length divides the longer one. Length means exponent plus one. At least 13 primes increase and 9 decrease, hence at least 22 change. At least four primes at or above 17 disappear. If exactly four do, at least 11 primes decrease and 24 change."
+  authors: ["Ranbaixin"]
+  responsible_maintainers: ["Ranbaixin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N25"]
+sources:
+  - title: "A001157. A lower bound on the number of primes that change"
+    type: "other"
+    location: "https://github.com/Ranbaixin/a001157-support-bounds/blob/4d74dea6843dc085a5fc49a2d4cae6ac276f0d11/README.md"
+    authors: ["Ranbaixin"]
+    relationship: "formalizes"
+    note: "This formalizes the results of the v1.0.0 note for 22 and 24 changes. The earlier 19 and 22 lower bounds appear there for comparison."
+  - title: "OEIS A001157"
+    type: "web discussion"
+    relationship: "background"
+    location: "https://oeis.org/A001157"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "conjecture proposer"
+    note: "The conditional result addresses the sum-of-squares exponent only."
+  - title: "Left to Solve note 720884"
+    type: "web discussion"
+    relationship: "background"
+    location: "https://lefttosolve.com/api/desk/board?problem=OeisA1157.conjecture&since=720883"
+    authors: ["ahendricksjm"]
+    note: "Comparable-length criterion."
+  - title: "Left to Solve note 1668900"
+    type: "web discussion"
+    relationship: "background"
+    location: "https://lefttosolve.com/api/desk/board?problem=OeisA1157.conjecture&since=1668899"
+    authors: ["Ranbaixin"]
+    note: "Earlier lower bounds of 19 and 22."
+related_formalizations:
+  - id: "https://github.com/Ranbaixin/a001157-support-bounds/tree/4d74dea6843dc085a5fc49a2d4cae6ac276f0d11/proof"
+    relationship: "builds-on"
+    note: "Lean 4.35 port of selected declarations of the author's Lean 4.33.1 proof. The statement combines the directional and total bounds."
+status:
+  scope: "The theorem gives necessary conditions for a collision when k = 2 in the indicated orientation and divisibility case. It leaves the full injectivity conjecture open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3 Astra", "OpenAI GPT-6 family"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.35.0 with Mathlib"
+      prompting_notes: "Mathematical development, source comparison, Lean proof development, debugging, documentation and verification."
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: "Internal review of the source note by a separate agent. The Lean statement and its scope were checked against the referenced note. No human peer review is claimed."
